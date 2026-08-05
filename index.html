@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TicTacToe — Play vs Computer</title>
+  <meta name="description" content="Play Tic-Tac-Toe against a smart computer. Two difficulty levels. No login needed. Free forever." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- SCREEN 1: Welcome -->
+  <div class="screen active" id="screen-welcome">
+    <div class="welcome-inner">
+      <div class="logo-mark" aria-hidden="true">
+        <span class="lm-x">X</span>
+        <span class="lm-sep">vs</span>
+        <span class="lm-o">O</span>
+      </div>
+      <h1 class="game-title">Tic<span class="accent">.</span>Tac<span class="accent">.</span>Toe</h1>
+      <p class="game-tagline">Human vs Machine &mdash; Who wins?</p>
+
+      <div class="diff-section">
+        <p class="diff-label">Choose difficulty</p>
+        <div class="diff-cards">
+          <div class="diff-card selected" id="dc1" onclick="selectDiff(1)">
+            <div class="diff-icon">&#x1F642;</div>
+            <div class="diff-name">Standard</div>
+            <div class="diff-desc">Beatable with strategy</div>
+          </div>
+          <div class="diff-card" id="dc2" onclick="selectDiff(2)">
+            <div class="diff-icon">&#x1F608;</div>
+            <div class="diff-name">God Mode</div>
+            <div class="diff-desc">Nearly impossible to win</div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-play" onclick="startGame()">
+        <span>Start Game</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+
+      <div class="score-persist" id="score-persist">
+        <div class="sp-item"><span class="sp-num" id="sp-w">0</span><span class="sp-lbl">Wins</span></div>
+        <div class="sp-div"></div>
+        <div class="sp-item"><span class="sp-num" id="sp-d">0</span><span class="sp-lbl">Draws</span></div>
+        <div class="sp-div"></div>
+        <div class="sp-item"><span class="sp-num" id="sp-l">0</span><span class="sp-lbl">Losses</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: Game -->
+  <div class="screen" id="screen-game">
+    <div class="game-header">
+      <button class="btn-back" onclick="goHome()" aria-label="Back to home">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      </button>
+      <div class="header-score">
+        <div class="hs-block x-color">
+          <span class="hs-val" id="h-player">0</span>
+          <span class="hs-lbl">You</span>
+        </div>
+        <div class="hs-mid">
+          <span class="hs-draw" id="h-draw">0</span>
+          <span class="hs-draw-lbl">draws</span>
+        </div>
+        <div class="hs-block o-color">
+          <span class="hs-val" id="h-cpu">0</span>
+          <span class="hs-lbl">CPU</span>
+        </div>
+      </div>
+      <div class="diff-badge" id="diff-badge">STD</div>
+    </div>
+
+    <div class="turn-indicator" id="turn-indicator">
+      <div class="ti-inner">
+        <span class="ti-symbol" id="ti-sym">X</span>
+        <span class="ti-text" id="ti-text">Your turn</span>
+      </div>
+    </div>
+
+    <div class="board-wrap">
+      <div class="board" id="board" role="grid" aria-label="Tic-Tac-Toe board">
+        <div class="cell" role="gridcell" onclick="playerClick(0)"></div>
+        <div class="cell" role="gridcell" onclick="playerClick(1)"></div>
+        <div class="cell" role="gridcell" onclick="playerClick(2)"></div>
+        <div class="cell" role="gridcell" onclick="playerClick(3)"></div>
+        <div class="cell" role="gridcell" onclick="playerClick(4)"></div>
+        <div class="cell" role="gridcell" onclick="playerClick(5)"></div>
+        <div class="cell" role="gridcell" onclick="playerClick(6)"></div>
+        <div class="cell" role="gridcell" onclick="playerClick(7)"></div>
+        <div class="cell" role="gridcell" onclick="playerClick(8)"></div>
+      </div>
+    </div>
+
+    <button class="btn-new" onclick="newRound()">New Round</button>
+  </div>
+
+  <!-- Result Overlay -->
+  <div class="result-overlay" id="result-overlay">
+    <div class="result-card" id="result-card">
+      <div class="result-emoji" id="result-emoji">&#x1F389;</div>
+      <div class="result-title" id="result-title">You Won!</div>
+      <div class="result-sub" id="result-sub">Great game</div>
+      <div class="result-actions">
+        <button class="btn-play-again" onclick="newRound()">Play Again</button>
+        <button class="btn-menu" onclick="goHome()">Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/game.js"></script>
+</body>
+</html>
